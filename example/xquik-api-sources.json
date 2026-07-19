@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Xquik",
+    "type": "api",
+    "method": "GET",
+    "url": "https://xquik.com/openapi.json"
+  }
+]

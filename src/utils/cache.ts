@@ -63,7 +63,14 @@ class Cache {
     }
 
     public static set(entry: CacheEntry): void {
-        this.docs.push(entry);
+        const existingEntryIndex = this.docs.findIndex(doc => doc.source.name === entry.source.name);
+
+        if (existingEntryIndex === -1) {
+            this.docs.push(entry);
+            return;
+        }
+
+        this.docs[existingEntryIndex] = entry;
     }
 
     public static hasExpired(entry: CacheEntry): boolean {

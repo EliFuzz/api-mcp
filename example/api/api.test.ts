@@ -48,6 +48,22 @@ describe('CacheManager - OpenAPI File-based Sources', () => {
             assert.ok(deleteUserEndpoint, 'Should have DELETE /users/{id} endpoint');
         });
 
+        it('should replace an existing cache entry when refreshing a source', async () => {
+            const source = {
+                name: 'TestOpenAPIJSON',
+                type: SourceType.API,
+                path: join(fixturesPath, 'json', 'openapi-schema.json')
+            };
+
+            await setupCacheWithSources([source]);
+            await CacheManager.refresh();
+
+            const docs = await CacheManager.getDocs();
+
+            assert.strictEqual(docs.length, 1, 'Should keep one cache entry per source');
+            assert.strictEqual(docs[0].name, source.name, 'Cache entry name should match');
+        });
+
         it('should retrieve specific endpoint details from OpenAPI JSON schema', async () => {
             await setupCacheWithSources([
                 {
